@@ -7,6 +7,8 @@ import PredictBySymptoms from '@/components/PredictBySymptoms';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import Login from '@/components/Login';
+import SignUp from '@/components/SignUp';
 
 const Index = () => {
   const [currentPage, setCurrentPage] = useState('home');
@@ -26,18 +28,25 @@ const Index = () => {
         return <About onNavigate={handleNavigate} />;
       case 'contact':
         return <Contact onNavigate={handleNavigate} />;
+      case 'login':
+        return <Login onNavigate={handleNavigate} />;
+      case 'signup':
+        return <SignUp onNavigate={handleNavigate} />;
       default:
         return <Hero onNavigate={handleNavigate} />;
     }
   };
 
+  // Don't show header and footer on login/signup pages
+  const isAuthPage = currentPage === 'login' || currentPage === 'signup';
+
   return (
     <div className="min-h-screen bg-background">
-      <Header onNavigate={handleNavigate} currentPage={currentPage} />
+      {!isAuthPage && <Header onNavigate={handleNavigate} currentPage={currentPage} />}
       <main>
         {renderCurrentPage()}
       </main>
-      <Footer onNavigate={handleNavigate} />
+      {!isAuthPage && <Footer onNavigate={handleNavigate} />}
     </div>
   );
 };

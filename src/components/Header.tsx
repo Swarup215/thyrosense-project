@@ -1,7 +1,8 @@
 
 import React from 'react';
-import { Activity, Menu, X } from 'lucide-react';
+import { Activity, Menu, X, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface HeaderProps {
   onNavigate: (page: string) => void;
@@ -10,6 +11,7 @@ interface HeaderProps {
 
 const Header = ({ onNavigate, currentPage }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const { user, logout } = useAuth();
 
   const navigationItems = [
     { id: 'home', label: 'Home' },
@@ -18,6 +20,15 @@ const Header = ({ onNavigate, currentPage }: HeaderProps) => {
     { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' }
   ];
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      onNavigate('home');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
 
   return (
     <header className="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50">
@@ -54,6 +65,43 @@ const Header = ({ onNavigate, currentPage }: HeaderProps) => {
                 {item.label}
               </Button>
             ))}
+            
+            {/* Auth Buttons */}
+            {user ? (
+              <div className="flex items-center space-x-2 ml-4">
+                <span className="text-sm text-slate-600">
+                  Welcome, {user.displayName || user.email}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleLogout}
+                  className="text-slate-600 hover:text-red-600 hover:bg-red-50"
+                >
+                  <LogOut className="h-4 w-4 mr-1" />
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-center space-x-2 ml-4">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onNavigate('login')}
+                  className="text-slate-600 hover:text-sky-600 hover:bg-sky-50"
+                >
+                  Login
+                </Button>
+                <Button
+                  variant="default"
+                  size="sm"
+                  onClick={() => onNavigate('signup')}
+                  className="bg-sky-500 text-white hover:bg-sky-600"
+                >
+                  Sign Up
+                </Button>
+              </div>
+            )}
           </nav>
 
           {/* Mobile Menu Button */}
@@ -91,6 +139,52 @@ const Header = ({ onNavigate, currentPage }: HeaderProps) => {
                   {item.label}
                 </Button>
               ))}
+              
+              {/* Mobile Auth Buttons */}
+              {user ? (
+                <div className="pt-2 border-t border-slate-200">
+                  <p className="text-sm text-slate-600 px-3 py-2">
+                    Welcome, {user.displayName || user.email}
+                  </p>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      handleLogout();
+                      setIsMenuOpen(false);
+                    }}
+                    className="justify-start text-red-600 hover:text-red-700 hover:bg-red-50 w-full"
+                  >
+                    <LogOut className="h-4 w-4 mr-2" />
+                    Logout
+                  </Button>
+                </div>
+              ) : (
+                <div className="pt-2 border-t border-slate-200 space-y-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      onNavigate('login');
+                      setIsMenuOpen(false);
+                    }}
+                    className="justify-start text-slate-600 hover:text-sky-600 hover:bg-sky-50 w-full"
+                  >
+                    Login
+                  </Button>
+                  <Button
+                    variant="default"
+                    size="sm"
+                    onClick={() => {
+                      onNavigate('signup');
+                      setIsMenuOpen(false);
+                    }}
+                    className="justify-start bg-sky-500 text-white hover:bg-sky-600 w-full"
+                  >
+                    Sign Up
+                  </Button>
+                </div>
+              )}
             </nav>
           </div>
         )}
