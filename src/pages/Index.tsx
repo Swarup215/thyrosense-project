@@ -1,12 +1,43 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import React, { useState } from 'react';
+import Header from '@/components/Header';
+import Hero from '@/components/Hero';
+import PredictByLab from '@/components/PredictByLab';
+import PredictBySymptoms from '@/components/PredictBySymptoms';
+import About from '@/components/About';
+import Contact from '@/components/Contact';
+import Footer from '@/components/Footer';
 
 const Index = () => {
+  const [currentPage, setCurrentPage] = useState('home');
+
+  const handleNavigate = (page: string) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderCurrentPage = () => {
+    switch (currentPage) {
+      case 'lab-reports':
+        return <PredictByLab onNavigate={handleNavigate} />;
+      case 'symptoms':
+        return <PredictBySymptoms onNavigate={handleNavigate} />;
+      case 'about':
+        return <About onNavigate={handleNavigate} />;
+      case 'contact':
+        return <Contact onNavigate={handleNavigate} />;
+      default:
+        return <Hero onNavigate={handleNavigate} />;
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Header onNavigate={handleNavigate} currentPage={currentPage} />
+      <main>
+        {renderCurrentPage()}
+      </main>
+      <Footer onNavigate={handleNavigate} />
     </div>
   );
 };
