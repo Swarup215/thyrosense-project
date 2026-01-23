@@ -2,8 +2,7 @@
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/4fb718eb-8197-4350-ac6d-797595b7908a
-
+**URL**:https://thyrosense-project.lovable.app
 ## How can I edit this code?
 
 There are several ways of editing your application.
